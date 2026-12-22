@@ -43,3 +43,17 @@ def mirrorX (p: Point) : Point :=
 #eval location_of_restaurant
 
 #check Point.mk 3.4 5.6
+
+def even (n : Nat) : Bool :=
+  match n with
+  | Nat.zero => true
+  | Nat.succ k => not (even k)
+
+def evenl (n : Nat) : Bool :=
+  match n with
+  | Nat.zero => true
+  | Nat.succ k => not (evenl k)
+
+#eval evenl 5
+
+#eval evenl 8
