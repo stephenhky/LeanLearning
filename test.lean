@@ -57,3 +57,17 @@ def evenl (n : Nat) : Bool :=
 #eval evenl 5
 
 #eval evenl 8
+
+structure PPoint (α : Type) where
+  x : α
+  y : α
+
+def ppoint : PPoint Nat :=
+    {x := 1, y := 2}
+
+#check ppoint
+
+def replaceX (α : Type) (point : PPoint α) (newX : α) : PPoint α :=
+  { point with x := newX }
+
+#check replaceX Nat ppoint 0
